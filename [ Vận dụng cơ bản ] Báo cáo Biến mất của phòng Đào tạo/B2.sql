@@ -1,7 +1,7 @@
-select SUM(total_spent)
-from (
-		select student_id, SUM(amount) as total_spent
-		from Payments
-		group by student_id
-		having SUM(amount) > 10000000
-    ) as vip;
+SELECT SUM(total_spent)
+FROM (                
+    SELECT student_id, SUM(amount) AS total_spent                
+    FROM payments                
+    GROUP BY student_id                
+    HAVING SUM(amount) > 1000000                
+) AS student_payments_sum;
